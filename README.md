@@ -1,46 +1,46 @@
 # PrimeX
 
-PrimeX — экспериментальная нейросетевая архитектура из блоков-примитивов, которые обучаются генетическим алгоритмом.
+PrimeX is an experimental neural architecture built from primitive blocks that are trained with a genetic algorithm.
 
-Базовая архитектура пока закрыта. Здесь описываются возможности и масштаб моделей.
+The base architecture is kept secret for now. This document describes the capabilities and scale of the models.
 
-## Возможности
+## Capabilities
 
-- **Обучение генетическим алгоритмом.** Популяция клонов блока мутирует и отбирается по ошибке. Мутация настраивается отдельно для каждого блока.
-- **Сохранение результата.** Выключение мутации не сбрасывает обученную сеть: она остаётся на лучшем найденном результате.
-- **Предсказание 3D-кривых.** Сеть предсказывает следующую точку кривой. Кривые задаются формулами, можно обучать несколько кривых сразу, а основная кривая может ветвиться.
-- **Видеопоток.** Многослойное обучение на потоке с камеры.
-- **Токенизация текста.** в разработке.
+- **Genetic algorithm training.** A population of block clones is mutated and selected by error. Mutation is configured separately for each block.
+- **Result preservation.** Turning mutation off does not reset the trained network: it stays at the best result found.
+- **3D curve prediction.** The network predicts the next point of a curve. Curves are defined by formulas, several curves can be trained at once, and the main curve can branch.
+- **Video stream.** Multi-layer training on a camera stream.
+- **Text tokenization.** In development.
 
-## Параметры модели
+## Model parameters
 
-Размер модели измеряется числом обучаемых параметров.
+Model size is measured by the number of trainable parameters.
 
-Примеры:
+Examples:
 
-| Задача | Параметров |
+| Task | Parameters |
 |---|---|
-| Предсказание одной 3D-кривой | 240 |
-| Видеопоток (stream) | 804 |
+| Prediction of a single 3D curve | 240 |
+| Video stream (stream) | 804 |
 
-Так, для описания одной 3D-кривой достаточно около 240 параметров.
+For example, describing one 3D curve takes about 240 parameters.
 
-## Скриншоты
+## Screenshots
 
 ### 3D curve
 
-Слева — структура модели, справа — кривая: синяя линия — исходная, красная — предсказание сети, жёлтые точки — опорные.
+Left: model structure. Right: the curve, where the blue line is the source, the red line is the network prediction, and the yellow points are the anchor points.
 
-**Длина кривой — 1000 точек** (поле `Size: 1000` внизу справа). Кривая задаётся и предсказывается по всем 1000 точкам.
+**Curve length: 1000 points** (the `Size: 1000` field at the bottom right). The curve is defined and predicted over all 1000 points.
 
 ![3D curve](images/3d-curve.png)
 
 ### Stream
 
-Структура модели для потока с камеры и вид камеры справа.
+Model structure for the camera stream and the camera view on the right.
 
 ![Stream](images/stream.png)
 
-## Статус
+## Status
 
-Ранний прототип (v0.0.1). Интерфейс и API меняются.
+Early prototype (v0.0.1). The interface and API are subject to change.
